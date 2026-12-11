@@ -535,6 +535,22 @@ h3.sub.reveal { margin-top: clamp(48px, 6vw, 80px); }
 .card h4 { font-size: 19px; line-height: 1.3; margin-bottom: 8px; }
 .card p { color: var(--muted); font-size: 15.5px; flex: 1; }
 
+/* live project cards */
+.badge.live { background: #d8f3e3; color: #0d5c34; }
+html[data-theme="dark"] .badge.live { background: #12301f; color: #9fe3bd; }
+.thumb a { display: block; inline-size: 100%; block-size: 100%; }
+.card-link {
+  margin-top: 16px;
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--yellow);
+  padding-bottom: 2px;
+}
+.card-link:hover { border-bottom-color: currentColor; }
+
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;
