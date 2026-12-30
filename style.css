@@ -111,6 +111,7 @@ button { font: inherit; color: inherit; }
 }
 .hero-word {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 7%;
   transform: translate(-50%, var(--drift, 0px)) scaleY(1.5);
@@ -124,21 +125,32 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
   will-change: transform;
 }
-.hero-portrait {
+/* the collage sits behind the word as a feathered background layer */
+.hero-collage {
   position: absolute;
-  left: 50%;
+  top: 0;
   bottom: 0;
+  left: 50%;
   transform: translateX(-50%);
-  height: 100%;
-  width: auto;
-  z-index: 2;
+  aspect-ratio: 756 / 1344;
+  z-index: 0;
+  background: url("assets/portrait-collage.webp") center / 100% 100% no-repeat;
+  opacity: 0.85;
+  filter: brightness(0.34) contrast(1.05) saturate(0.9);
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 22%, #000 78%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 12%, #000 78%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 22%, #000 78%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 12%, #000 78%, rgba(0, 0, 0, 0) 100%);
+  mask-composite: intersect;
 }
-/* mobile: the portrait fades into the page instead of ending on a hard cut */
-@media (max-width: 899px) {
-  .hero-portrait {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0) 100%);
-  }
+.hero-collage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 10, 0.3);
 }
 
 .hero-body { position: relative; z-index: 4; }
@@ -378,7 +390,6 @@ button { font: inherit; color: inherit; }
   .hero { min-height: min(100svh, 860px); padding: 0 var(--pad); display: block; }
   .hero-art { position: absolute; inset: 0; height: auto; max-height: none; min-height: 0; margin: 0; }
   .hero-word { top: 50%; left: var(--pad); font-size: 18vw; transform-origin: 0 50%; transform: translate(0, calc(-50% + var(--drift, 0px))) scaleY(1.8); }
-  .hero-portrait { height: 88%; left: 57%; bottom: 0; }
   .hero-body { position: absolute; inset-inline-start: var(--pad); bottom: 56px; width: min(34ch, 28vw); }
   .name { font-size: clamp(44px, 5.2vw, 84px); }
   .hero::before, .hero::after { display: block; }
@@ -440,7 +451,6 @@ button { font: inherit; color: inherit; }
 [dir="rtl"] .strip a:hover svg,
 [dir="rtl"] .card-link:hover svg { transform: scaleX(-1) translateX(4px); }
 @media (min-width: 900px) {
-  [dir="rtl"] .hero-portrait { left: 43%; }
   [dir="rtl"] .hero::before { background: linear-gradient(270deg, var(--bg) 0%, rgba(8, 8, 10, 0.9) 34%, rgba(8, 8, 10, 0) 100%); }
   [dir="rtl"] .hero::after { background: linear-gradient(90deg, var(--bg) 0%, rgba(8, 8, 10, 0.88) 45%, rgba(8, 8, 10, 0) 100%); }
   [dir="rtl"] .rows li:hover { padding-inline-start: 0; padding-inline-end: 10px; }
